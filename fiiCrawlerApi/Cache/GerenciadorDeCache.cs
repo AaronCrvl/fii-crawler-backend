@@ -8,12 +8,12 @@ using System.Threading.Tasks;
 namespace fiiCrawlerApi.Cache
 {
     /// <summary>
-    /// Classe responsável por gerenciar o cache
-    /// da aplicação.    
+    /// Classe responsÃ¡vel por gerenciar o cache
+    /// da aplicaÃ§Ã£o.    
     /// </summary>
     public class GerenciadorDeCache
     {
-        #region Variáveis Privadas 
+        #region VariÃ¡veis Privadas 
         private string _caminhoListaFii =
             Path.Combine(Environment.CurrentDirectory.Contains("\\bin\\Debug\\net5.0") ?
                     Environment.CurrentDirectory.Replace("\\bin\\Debug\\net5.0", "") : Environment.CurrentDirectory
@@ -57,9 +57,9 @@ namespace fiiCrawlerApi.Cache
         public GerenciadorDeCache() { }
         #endregion
 
-        #region Métodos
+        #region MÃ©todos
         /// <summary>
-        /// Verifica a existência de cache para a 
+        /// Verifica a existÃªncia de cache para a 
         /// lista de resumo de FII's
         /// </summary>
         public bool ExisteCacheLista()
@@ -72,8 +72,8 @@ namespace fiiCrawlerApi.Cache
         }
 
         /// <summary>
-        /// Verifica a existência de cache para algum
-        /// FII's espefíco
+        /// Verifica a existÃªncia de cache para algum
+        /// FII's espefÃ­co
         /// </summary>
         public bool ExisteNoCacheDeDetalhamento(string codigoFii, string idUser)
         {
@@ -112,7 +112,7 @@ namespace fiiCrawlerApi.Cache
         }
 
         /// <summary>
-        /// Verifica a existência de cache para a 
+        /// Verifica a existÃªncia de cache para a 
         /// lista de resumo etalhamento de FII's
         /// </summary>
         public void LimparCacheDetalhamento()
@@ -210,7 +210,7 @@ namespace fiiCrawlerApi.Cache
                                 };
                             }
 
-                // acionar o web crawler para buscar informação do fii
+                // acionar o web crawler para buscar informaÃ§Ã£o do fii
                 if (fiiDesejado.codigoFii == "")
                 {
                     // validar se o FII existe dentro da lista do cache

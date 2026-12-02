@@ -8,7 +8,7 @@ namespace ApiTests.TestCases.UnitTests
 {
     public class UnitTest1
     {
-        #region Variáveis Privadas
+        #region VariÃ¡veis Privadas
         private fiiCrawlerApi.Models.FIIDetalhado fiiDetalhamentoTeste =
             new fiiCrawlerApi.Models.FIIDetalhado
             {
@@ -43,7 +43,7 @@ namespace ApiTests.TestCases.UnitTests
         }
         #endregion        
 
-        #region Testes Unitários - Cache
+        #region Testes UnitÃ¡rios - Cache
         [Test]
         public void SalvarCacheLista()
         {
@@ -60,7 +60,7 @@ namespace ApiTests.TestCases.UnitTests
                     else
                         gerenciador.SalvarCacheLista(listaFiiTeste);
 
-                    Console.Write("Sucesso. Verifique o arquivo de cache e sua data de alteração. ");
+                    Console.Write("Sucesso. Verifique o arquivo de cache e sua data de alteraÃ§Ã£o. ");
                 }
             }
             catch (Exception e)
@@ -83,7 +83,7 @@ namespace ApiTests.TestCases.UnitTests
                 else
                     gerenciador.SalvarCacheDetalhamento(fiiDetalhamentoTeste);
 
-                Console.Write("Sucesso. Verifique o arquivo de cache e sua data de alteração. ");
+                Console.Write("Sucesso. Verifique o arquivo de cache e sua data de alteraÃ§Ã£o. ");
 
             }
             catch (Exception e)
@@ -105,10 +105,10 @@ namespace ApiTests.TestCases.UnitTests
                 {
                     var fundo = gerenciador.RetornarDadosDeCacheDetalhamento(fiiDetalhamentoTeste.codigoFii).Result;
                     Console.WriteLine($"Fundo Detalhado!");
-                    Console.WriteLine($"Código: {fundo.codigoFii}");
+                    Console.WriteLine($"CÃ³digo: {fundo.codigoFii}");
                     Console.WriteLine($"Nome Completo: {fundo.nomeCompleto}");
                     Console.WriteLine($"Cota: {fundo.cota}");
-                    Console.WriteLine($"Valorização: {fundo.valorizacao}");
+                    Console.WriteLine($"ValorizaÃ§Ã£o: {fundo.valorizacao}");
                 }
                 else
                 {
@@ -117,10 +117,10 @@ namespace ApiTests.TestCases.UnitTests
                         gerenciador.SalvarCacheDetalhamento(fundo);
 
                     Console.WriteLine($"Fundo Detalhado!");
-                    Console.WriteLine($"Código: {fundo.codigoFii}");
+                    Console.WriteLine($"CÃ³digo: {fundo.codigoFii}");
                     Console.WriteLine($"Nome Completo: {fundo.nomeCompleto}");
                     Console.WriteLine($"Cota: {fundo.cota}");
-                    Console.WriteLine($"Valorização: {fundo.valorizacao}");
+                    Console.WriteLine($"ValorizaÃ§Ã£o: {fundo.valorizacao}");
                 }
 
                 Console.WriteLine();
@@ -131,10 +131,10 @@ namespace ApiTests.TestCases.UnitTests
                 {
                     var fundo = gerenciador.RetornarDadosDeCacheDetalhamento(fii2).Result;
                     Console.WriteLine($"Fundo Detalhado!");
-                    Console.WriteLine($"Código: {fundo.codigoFii}");
+                    Console.WriteLine($"CÃ³digo: {fundo.codigoFii}");
                     Console.WriteLine($"Nome Completo: {fundo.nomeCompleto}");
                     Console.WriteLine($"Cota: {fundo.cota}");
-                    Console.WriteLine($"Valorização: {fundo.valorizacao}");
+                    Console.WriteLine($"ValorizaÃ§Ã£o: {fundo.valorizacao}");
                 }
                 else
                 {
@@ -143,10 +143,10 @@ namespace ApiTests.TestCases.UnitTests
                         gerenciador.SalvarCacheDetalhamento(fundo);
 
                     Console.WriteLine($"Fundo Detalhado!");
-                    Console.WriteLine($"Código: {fundo.codigoFii}");
+                    Console.WriteLine($"CÃ³digo: {fundo.codigoFii}");
                     Console.WriteLine($"Nome Completo: {fundo.nomeCompleto}");
                     Console.WriteLine($"Cota: {fundo.cota}");
-                    Console.WriteLine($"Valorização: {fundo.valorizacao}");
+                    Console.WriteLine($"ValorizaÃ§Ã£o: {fundo.valorizacao}");
                 }
 
                 Console.WriteLine();
@@ -157,10 +157,10 @@ namespace ApiTests.TestCases.UnitTests
                 {
                     var fundo = gerenciador.RetornarDadosDeCacheDetalhamento(fii3).Result;
                     Console.WriteLine($"Fundo Detalhado!");
-                    Console.WriteLine($"Código: {fundo.codigoFii}");
+                    Console.WriteLine($"CÃ³digo: {fundo.codigoFii}");
                     Console.WriteLine($"Nome Completo: {fundo.nomeCompleto}");
                     Console.WriteLine($"Cota: {fundo.cota}");
-                    Console.WriteLine($"Valorização: {fundo.valorizacao}");
+                    Console.WriteLine($"ValorizaÃ§Ã£o: {fundo.valorizacao}");
                 }
                 else
                 {
@@ -169,10 +169,10 @@ namespace ApiTests.TestCases.UnitTests
                         gerenciador.SalvarCacheDetalhamento(fundo);
 
                     Console.WriteLine($"Fundo Detalhado!");
-                    Console.WriteLine($"Código: {fundo.codigoFii}");
+                    Console.WriteLine($"CÃ³digo: {fundo.codigoFii}");
                     Console.WriteLine($"Nome Completo: {fundo.nomeCompleto}");
                     Console.WriteLine($"Cota: {fundo.cota}");
-                    Console.WriteLine($"Valorização: {fundo.valorizacao}");
+                    Console.WriteLine($"ValorizaÃ§Ã£o: {fundo.valorizacao}");
                 }
                 #endregion                
             }

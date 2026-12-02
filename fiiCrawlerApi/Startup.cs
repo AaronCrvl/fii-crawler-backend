@@ -87,7 +87,7 @@ namespace fiiCrawlerApi
             });                                  
 
             // Chamada sem await para 
-            // a função de comporte de forma assíncrona
+            // a funÃ§Ã£o de comporte de forma assÃ­ncrona
             // this.scheduler.startSchedulerAsync();
         }
            

@@ -17,6 +17,6 @@ GO
 CREATE TABLE Fundos_Usuario 
 (
 	ID_USUARIO INT REFERENCES Usuario(ID_USUARIO),
-	CODIGO_FII VARCHAR(6), -- Códigos de FII's podem ser identificados por 4 letras é o código 11 ao final
+	CODIGO_FII VARCHAR(6), -- CÃ³digos de FII's podem ser identificados por 4 letras Ã© o cÃ³digo 11 ao final
 	QTD_COTAS INT,
 )
