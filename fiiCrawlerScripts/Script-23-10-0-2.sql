@@ -7,8 +7,8 @@ CREATE TABLE Fundos_Usuario
 )
 
 GO
-INSERT INTO Categoria (ID_CATEGORIA INT, NM_CATEGORIA) VALUES (1, "Investidor Iniciante");
-INSERT INTO Categoria (ID_CATEGORIA INT, NM_CATEGORIA) VALUES (2, "Investidor Intermediário");
-INSERT INTO Categoria (ID_CATEGORIA INT, NM_CATEGORIA) VALUES (3, "Investidor Experiente");
-INSERT INTO Categoria (ID_CATEGORIA INT, NM_CATEGORIA) VALUES (4, "Especulador");
-INSERT INTO Categoria (ID_CATEGORIA INT, NM_CATEGORIA) VALUES (5, "Noob");
+INSERT INTO Categoria (ID_CATEGORIA, NM_CATEGORIA) VALUES (1, 'Investidor Iniciante');
+INSERT INTO Categoria (ID_CATEGORIA, NM_CATEGORIA) VALUES (2, 'Investidor Intermediário');
+INSERT INTO Categoria (ID_CATEGORIA, NM_CATEGORIA) VALUES (3, 'Investidor Experiente');
+INSERT INTO Categoria (ID_CATEGORIA, NM_CATEGORIA) VALUES (4, 'Especulador');
+INSERT INTO Categoria (ID_CATEGORIA, NM_CATEGORIA) VALUES (5, 'Noob');
