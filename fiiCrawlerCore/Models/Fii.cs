@@ -1,4 +1,4 @@
-﻿namespace fiiCrawlerApi.Models
+﻿namespace fiiCrawlerCore.Models
 {
     /// <summary>
     /// Modelo de transferência de dados de FII

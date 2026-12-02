@@ -1,5 +1,5 @@
-﻿using fiiCrawlerApi.Autenticacao.Seguranca;
-using fiiCrawlerApi.Models;
+﻿using fiiCrawlerInfrastructure.Autenticacao.Seguranca;
+using fiiCrawlerCore.Models;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 using System;
@@ -17,7 +17,7 @@ namespace fiiCrawlerApi.Controllers
         /// Valida o usuário dentro dos logins do sistema
         /// e retorna a chave baseada na autenticação JWT para o usuário
         /// </summary>
-        [HttpGet]
+        [HttpPost]
         [Route("autenticar")]           
         public ActionResult Autenticar([FromBody] Usuario model)
         {

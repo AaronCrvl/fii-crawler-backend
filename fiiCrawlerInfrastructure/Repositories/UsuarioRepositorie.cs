@@ -1,12 +1,17 @@
-﻿using fiiCrawlerApi.DbContexts;
-using fiiCrawlerApi.Models;
+﻿using fiiCrawlerInfrastructure.DbContexts;
+using fiiCrawlerCore.Models;
+using fiiCrawlerCore.Interfaces;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-namespace fiiCrawlerApi.Repositories
+namespace fiiCrawlerInfrastructure.Repositories
 {
-    public class UsuarioRepositorie
+    public class UsuarioRepositorie : IUsuarioRepositorie
     {
+        #region Variáveis Privadas
+        private readonly UsuarioContext contexto;
+        #endregion
+
         #region Propriedades
         public int Id { get; set; }
         public string Username { get; set; }
@@ -14,6 +19,12 @@ namespace fiiCrawlerApi.Repositories
         public string Categoria { get; set; }
         #endregion
 
+        #region Construtor
+        public UsuarioRepositorie(UsuarioContext contexto)
+        {
+            this.contexto = contexto;
+        }
+        #endregion
 
         #region Métodos
         private static void ValidarDadosUsuario(Usuario usuario)
@@ -35,7 +46,6 @@ namespace fiiCrawlerApi.Repositories
             if (username.Length <= 1)
                 throw new System.Exception("Este username não é válido");
 
-            UsuarioContext contexto = new UsuarioContext();
             if (id == null)
                 return await contexto.GetUsuario(null, username);
             else
@@ -44,7 +54,8 @@ namespace fiiCrawlerApi.Repositories
 
         public async Task<Usuario> CriarUsuario(Usuario usuarioASerCriado)
         {
-            UsuarioContext contexto = new UsuarioContext();
+            ValidarDadosUsuario(usuarioASerCriado);
+            await contexto.CriarUsuario(usuarioASerCriado);
             Usuario novoUsuario = await contexto.GetUsuario(null, usuarioASerCriado.username);
             return novoUsuario;
         }
@@ -52,14 +63,13 @@ namespace fiiCrawlerApi.Repositories
         public async Task<Usuario> EditarUsuario(Usuario usuarioASerEditado)
         {
             ValidarDadosUsuario(usuarioASerEditado);
-            UsuarioContext contexto = new UsuarioContext();
+            await contexto.EditarUsuario(usuarioASerEditado);
             Usuario usuarioEditado = await contexto.GetUsuario(null, usuarioASerEditado.username);
             return usuarioEditado;
         }
 
         public async Task<bool> ExcluirUsuario(Usuario usuarioASerCriado)
         {
-            UsuarioContext contexto = new UsuarioContext();
             return await contexto.ExcluirUsuario(usuarioASerCriado.id);
         }
         #endregion

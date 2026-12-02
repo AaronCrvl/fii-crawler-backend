@@ -1,4 +1,4 @@
-﻿using fiiCrawlerApi.Models;
+﻿using fiiCrawlerCore.Models;
 using Microsoft.AspNetCore.Http;
 using PuppeteerSharp;
 using System.Collections.Generic;
@@ -6,7 +6,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 
-namespace fiiCrawlerApi.WebScraper
+namespace fiiCrawlerInfrastructure.WebScraper
 {
     /// <summary>
     /// Classe feita para tratar questões de 
@@ -196,9 +196,9 @@ namespace fiiCrawlerApi.WebScraper
 
                 return fii;
             }
-            catch (System.Exception e)
+            catch (System.Exception)
             {
-                throw e;
+                throw;
             }
             finally
             {
@@ -286,9 +286,9 @@ namespace fiiCrawlerApi.WebScraper
 
                 return fiis;
             }
-            catch (System.Exception e)
+            catch (System.Exception)
             {
-                throw e;
+                throw;
             }
             finally
             {
@@ -335,9 +335,9 @@ namespace fiiCrawlerApi.WebScraper
                 System.Console.WriteLine("Scraped!");
                 return noticias;
             }
-            catch (System.Exception e)
+            catch (System.Exception)
             {
-                throw e;
+                throw;
             }           
         }
     }

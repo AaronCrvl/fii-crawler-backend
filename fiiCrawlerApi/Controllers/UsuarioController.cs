@@ -1,4 +1,4 @@
-﻿using fiiCrawlerApi.Models;
+﻿using fiiCrawlerCore.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
@@ -6,15 +6,25 @@ using System.Collections.Generic;
 using System.Net;
 using System;
 using System.Threading.Tasks;
-using fiiCrawlerApi.Repositories;
+using fiiCrawlerCore.Interfaces;
 using System.Net.Mime;
-using fiiCrawlerApi.DbContexts.Records;
 
 namespace fiiCrawlerApi.Controllers
 {
     [Route("v1/usuario")]
     public class UsuarioController : Controller
     {
+        #region Variáveis Privadas
+        private readonly IUsuarioRepositorie repo;
+        #endregion
+
+        #region Construtor
+        public UsuarioController(IUsuarioRepositorie repo)
+        {
+            this.repo = repo;
+        }
+        #endregion
+
         /// <summary>
         /// Retornar dados do usuário      
         /// </summary>
@@ -22,14 +32,13 @@ namespace fiiCrawlerApi.Controllers
         [Authorize]
         [Route("retornarUsuario")]
         //https://localhost:44304/v1/usuario/retornarUsuario        
-        public async Task<ActionResult> getDadosUsuario([FromBody] int? id, string username)
+        public async Task<ActionResult> getDadosUsuario([FromQuery] int? id, string username)
         {
             try
             {
-                HttpContext.Response.Headers.Add("Access-Control-Allow-Origin", "*");
-                HttpContext.Response.Headers.Add("Access-Control-Allow-Methods", "GET");
+                HttpContext.Response.Headers["Access-Control-Allow-Origin"] = "*";
+                HttpContext.Response.Headers["Access-Control-Allow-Methods"] = "GET";
 
-                var repo = new UsuarioRepositorie();
                 var usuario = await repo.BuscarUsuarioAsync(id, username);
 
                 return new ContentResult
@@ -61,10 +70,9 @@ namespace fiiCrawlerApi.Controllers
         {
             try
             {
-                HttpContext.Response.Headers.Add("Access-Control-Allow-Origin", "*");
-                HttpContext.Response.Headers.Add("Access-Control-Allow-Methods", "GET");
+                HttpContext.Response.Headers["Access-Control-Allow-Origin"] = "*";
+                HttpContext.Response.Headers["Access-Control-Allow-Methods"] = "PUT";
 
-                var repo = new UsuarioRepositorie();
                 await repo.EditarUsuario(usuario);
 
                 return new ContentResult
@@ -96,10 +104,9 @@ namespace fiiCrawlerApi.Controllers
         {
             try
             {
-                HttpContext.Response.Headers.Add("Access-Control-Allow-Origin", "*");
-                HttpContext.Response.Headers.Add("Access-Control-Allow-Methods", "GET");
+                HttpContext.Response.Headers["Access-Control-Allow-Origin"] = "*";
+                HttpContext.Response.Headers["Access-Control-Allow-Methods"] = "DELETE";
 
-                var repo = new UsuarioRepositorie();
                 if(await repo.ExcluirUsuario(usuario))
                 return new ContentResult
                 {

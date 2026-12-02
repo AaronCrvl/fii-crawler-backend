@@ -1,10 +1,11 @@
 ﻿using PuppeteerSharp;
 using System.Threading.Tasks;
 using System.Collections.Generic;
-using fiiCrawlerApi.Models;
+using fiiCrawlerCore.Models;
+using fiiCrawlerCore.Interfaces;
 using System;
 
-namespace fiiCrawlerApi.WebScraper
+namespace fiiCrawlerInfrastructure.WebScraper
 {
     /// <summary>
     /// Classe feita para tratar questões de 
@@ -13,12 +14,12 @@ namespace fiiCrawlerApi.WebScraper
     /// Com o Web Crawling, obtemos informações específicas
     /// gerais da página.
     /// </summary>
-    public class Crawler
+    public class Crawler : ICrawler
     {
         #region Variáveis Privadas
         private IBrowser navegador;
         private Scraper scraper;
-        private string caminhoArquivoExecutavelNavegador = @"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe";
+        private string caminhoArquivoExecutavelNavegador = Environment.GetEnvironmentVariable("CHROME_PATH") ?? @"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe";
         #endregion
 
         #region Construtor     
@@ -57,9 +58,9 @@ namespace fiiCrawlerApi.WebScraper
 
                 return this.scraper.ScrapeDadosListaFii(pagina).Result;
             }
-            catch (System.Exception ex)
+            catch (System.Exception)
             {
-                throw ex;
+                throw;
             }
             finally
             {
@@ -104,9 +105,9 @@ namespace fiiCrawlerApi.WebScraper
 
                 return scraper.ScrapelDadosFII(codigoFii, paginaWeb).Result;
             }
-            catch (System.Exception ex)
+            catch (System.Exception)
             {
-                throw ex;
+                throw;
             }
             finally
             {
@@ -146,9 +147,9 @@ namespace fiiCrawlerApi.WebScraper
 
                 return listaNoticias;
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                throw e;
+                throw;
             }
             finally
             {

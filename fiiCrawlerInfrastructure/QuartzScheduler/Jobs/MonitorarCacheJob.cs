@@ -3,7 +3,7 @@ using System;
 using System.Threading.Tasks;
 
 //ref: https://www.quartz-scheduler.net/documentation/quartz-3.x/packages/quartz-jobs.html
-namespace fiiCrawlerApi.QuartzScheduler.Jobs
+namespace fiiCrawlerInfrastructure.QuartzScheduler.Jobs
 {
     /// <summary>
     /// Classe feita para tratar questões de 
@@ -16,7 +16,7 @@ namespace fiiCrawlerApi.QuartzScheduler.Jobs
         /// </summary>
         public async Task Execute(IJobExecutionContext context)
         {
-            var cache = new fiiCrawlerApi.Cache.GerenciadorDeCache();
+            var cache = new fiiCrawlerInfrastructure.Cache.GerenciadorDeCache();
             if (
                     cache.ExisteCacheLista()
                     && DateTime.Now.Year == cache.ultimaModificacaoLista.Year
@@ -29,7 +29,7 @@ namespace fiiCrawlerApi.QuartzScheduler.Jobs
             else
             {
                 cache.LimparCacheLista();
-                cache.SalvarCacheLista(new fiiCrawlerApi.WebScraper.Crawler().CrawlListaResumoFiiAsync().Result);
+                cache.SalvarCacheLista(new fiiCrawlerInfrastructure.WebScraper.Crawler().CrawlListaResumoFiiAsync().Result);
             }
 
             await Task.FromResult(true);

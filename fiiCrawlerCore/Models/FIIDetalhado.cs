@@ -1,5 +1,5 @@
 ﻿using System.Collections.Generic;
-namespace fiiCrawlerApi.Models
+namespace fiiCrawlerCore.Models
 {
     /// <summary>
     /// Modelo de transferência de dados detalhados de um FII's        

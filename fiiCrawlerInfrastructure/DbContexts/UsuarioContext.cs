@@ -1,13 +1,13 @@
-﻿using fiiCrawlerApi.Models;
+﻿using fiiCrawlerCore.Models;
 using System.Threading.Tasks;
 using System;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using Dapper;
-using System.Configuration;
+using Microsoft.Extensions.Configuration;
 using System.Linq;
-using fiiCrawlerApi.DbContexts.Records;
+using fiiCrawlerInfrastructure.DbContexts.Records;
 
-namespace fiiCrawlerApi.DbContexts
+namespace fiiCrawlerInfrastructure.DbContexts
 {
     public class UsuarioContext
     {
@@ -16,9 +16,9 @@ namespace fiiCrawlerApi.DbContexts
         #endregion
 
         #region Construtor
-        public UsuarioContext()
+        public UsuarioContext(IConfiguration configuracao)
         {
-            this.connectionString = ConfigurationManager.AppSettings.AllKeys.ToList<string>().FirstOrDefault();
+            this.connectionString = configuracao.GetConnectionString("fiiCrawler");
         }
         #endregion
 
@@ -29,11 +29,12 @@ namespace fiiCrawlerApi.DbContexts
             {
                 await using (var connection = new SqlConnection(this.connectionString))
                 {
-                    await connection.ExecuteAsync("INSERT INTO [Usuario] VALUES(@username, @senha)",
+                    await connection.ExecuteAsync("INSERT INTO [Usuario] ([USERNAME], [SENHA], [ID_CATEGORIA]) VALUES(@username, @senha, @categoria)",
                     new
                     {
                         username = usuario.username,
                         senha = usuario.senha,
+                        categoria = usuario.categoria,
                     });
                 }
 
@@ -45,28 +46,28 @@ namespace fiiCrawlerApi.DbContexts
             }
         }
 
-        public async Task<Models.Usuario> GetUsuario(int? id, string username)
+        public async Task<Usuario> GetUsuario(int? id, string username)
         {
             try
             {
                 UsuarioDB usuarioDb;
                 if (id != null)
                     await using (var connection = new SqlConnection(this.connectionString))
-                        usuarioDb = await connection.QueryFirstOrDefaultAsync<UsuarioDB>("SELECT [Id], [username], [Senha] FROM [Category] WHERE [Id]=@id", new { id = id });
+                        usuarioDb = await connection.QueryFirstOrDefaultAsync<UsuarioDB>("SELECT [ID_USUARIO] AS id, [USERNAME] AS username, [SENHA] AS senha, CAST([ID_CATEGORIA] AS VARCHAR) AS categoria, '' AS tipo FROM [Usuario] WHERE [ID_USUARIO]=@id", new { id = id });
                 else
                     await using (var connection = new SqlConnection(this.connectionString))
-                        usuarioDb = await connection.QueryFirstOrDefaultAsync<UsuarioDB>("SELECT [Id], [username], [Senha] FROM [Usuario] WHERE [username]=@username", new { username = username });
+                        usuarioDb = await connection.QueryFirstOrDefaultAsync<UsuarioDB>("SELECT [ID_USUARIO] AS id, [USERNAME] AS username, [SENHA] AS senha, CAST([ID_CATEGORIA] AS VARCHAR) AS categoria, '' AS tipo FROM [Usuario] WHERE [USERNAME]=@username", new { username = username });
 
                 Usuario usuario;
                 usuario = usuarioDb == null ?
-                    new Models.Usuario { id = 0, username = "", senha = "", }
-                    : new Models.Usuario { id = usuarioDb.id, username = usuarioDb.username, senha = usuarioDb.senha, categoria = usuarioDb.categoria };
+                    new Usuario { id = 0, username = "", senha = "", }
+                    : new Usuario { id = usuarioDb.id, username = usuarioDb.username, senha = usuarioDb.senha, categoria = usuarioDb.categoria };
 
                 return usuario;
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                throw e;
+                throw;
             }
         }
 
@@ -76,15 +77,15 @@ namespace fiiCrawlerApi.DbContexts
             {
                 await using (var connection = new SqlConnection(this.connectionString))
                 {
-                    await connection.ExecuteAsync("UPDATE [Usuario] SET [Username]=@username, [Senha]=@senha, [Categoria]=@categoria, [Tipo]=@tipo, WHERE [Id]=@id",
-                        new { id = usuario.id, username = usuario.username, senha = usuario.senha, Categoria = usuario.categoria });
+                    await connection.ExecuteAsync("UPDATE [Usuario] SET [USERNAME]=@username, [SENHA]=@senha, [ID_CATEGORIA]=@categoria WHERE [ID_USUARIO]=@id",
+                        new { id = usuario.id, username = usuario.username, senha = usuario.senha, categoria = usuario.categoria });
                 }
 
                 return true;
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                throw e;
+                throw;
             }
         }
 
@@ -94,15 +95,15 @@ namespace fiiCrawlerApi.DbContexts
             {
                 await using (var connection = new SqlConnection(this.connectionString))
                 {
-                    await connection.ExecuteAsync("DELETE FROM [Usuario] WHERE [Id]=@id",
+                    await connection.ExecuteAsync("DELETE FROM [Usuario] WHERE [ID_USUARIO]=@id",
                         new { id = idUsuario });
                 }
 
                 return true;
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                throw e;
+                throw;
             }
         }
         #endregion        

@@ -9,8 +9,8 @@ namespace ApiTests.TestCases.UnitTests
     public class UnitTest1
     {
         #region Variáveis Privadas
-        private fiiCrawlerApi.Models.FIIDetalhado fiiDetalhamentoTeste =
-            new fiiCrawlerApi.Models.FIIDetalhado
+        private fiiCrawlerCore.Models.FIIDetalhado fiiDetalhamentoTeste =
+            new fiiCrawlerCore.Models.FIIDetalhado
             {
                 codigoFii = "tepp11",
                 nomeCompleto = "TELLUS PROPERTIES - FDO INV. IMO",
@@ -19,7 +19,7 @@ namespace ApiTests.TestCases.UnitTests
             };
         private string pathParaAmbienteDeTeste = @"C:\Users\aaron\source\repos\fiiCrawler_Backend\fiiCrawlerApi\Cache\CacheFiles";
         private string pathListaFii = Path.Combine(Environment.CurrentDirectory, @"StaticData\ListaFII.json");
-        private List<fiiCrawlerApi.Models.FII> listaFiiTeste = null;
+        private List<fiiCrawlerCore.Models.FII> listaFiiTeste = null;
         #endregion
 
         #region Setup
@@ -28,7 +28,7 @@ namespace ApiTests.TestCases.UnitTests
         {
             try
             {
-                listaFiiTeste = JsonConvert.DeserializeObject<List<fiiCrawlerApi.Models.FII>>(
+                listaFiiTeste = JsonConvert.DeserializeObject<List<fiiCrawlerCore.Models.FII>>(
                     File.ReadAllText(
                         // ajuste para casos de teste
                         this.pathListaFii.Contains("\\bin\\Debug\\net5.0") ?
@@ -36,9 +36,9 @@ namespace ApiTests.TestCases.UnitTests
                     )
                 );
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                throw e;
+                throw;
             }
         }
         #endregion        
@@ -51,7 +51,7 @@ namespace ApiTests.TestCases.UnitTests
             {
                 if (listaFiiTeste != null)
                 {
-                    var gerenciador = new fiiCrawlerApi.Cache.GerenciadorDeCache();
+                    var gerenciador = new fiiCrawlerInfrastructure.Cache.GerenciadorDeCache();
                     if (gerenciador.ExisteCacheLista())
                     {
                         gerenciador.LimparCacheLista();
@@ -63,9 +63,9 @@ namespace ApiTests.TestCases.UnitTests
                     Console.Write("Sucesso. Verifique o arquivo de cache e sua data de alteração. ");
                 }
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                throw e;
+                throw;
             }
         }
 
@@ -74,7 +74,7 @@ namespace ApiTests.TestCases.UnitTests
         {
             try
             {
-                var gerenciador = new fiiCrawlerApi.Cache.GerenciadorDeCache();
+                var gerenciador = new fiiCrawlerInfrastructure.Cache.GerenciadorDeCache();
                 if (gerenciador.ExisteNoCacheDeDetalhamento(fiiDetalhamentoTeste.codigoFii, "1"))
                 {
                     gerenciador.LimparCacheDetalhamento();
@@ -86,9 +86,9 @@ namespace ApiTests.TestCases.UnitTests
                 Console.Write("Sucesso. Verifique o arquivo de cache e sua data de alteração. ");
 
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                throw e;
+                throw;
             }
         }
 
@@ -97,7 +97,7 @@ namespace ApiTests.TestCases.UnitTests
         {
             try
             {
-                var gerenciador = new fiiCrawlerApi.Cache.GerenciadorDeCache();
+                var gerenciador = new fiiCrawlerInfrastructure.Cache.GerenciadorDeCache();
 
                 #region Casos de Teste
                 string fii1 = "tepp11";
@@ -112,7 +112,7 @@ namespace ApiTests.TestCases.UnitTests
                 }
                 else
                 {
-                    var fundo = new fiiCrawlerApi.WebScraper.Crawler().CrawlInformacaoFIIAsync(fii1).Result;
+                    var fundo = new fiiCrawlerInfrastructure.WebScraper.Crawler().CrawlInformacaoFIIAsync(fii1).Result;
                     if (!gerenciador.ExisteNoCacheDeDetalhamento(fii1, "1"))
                         gerenciador.SalvarCacheDetalhamento(fundo);
 
@@ -138,7 +138,7 @@ namespace ApiTests.TestCases.UnitTests
                 }
                 else
                 {
-                    var fundo = new fiiCrawlerApi.WebScraper.Crawler().CrawlInformacaoFIIAsync(fii2).Result;
+                    var fundo = new fiiCrawlerInfrastructure.WebScraper.Crawler().CrawlInformacaoFIIAsync(fii2).Result;
                     if (!gerenciador.ExisteNoCacheDeDetalhamento(fii1, "1"))
                         gerenciador.SalvarCacheDetalhamento(fundo);
 
@@ -164,7 +164,7 @@ namespace ApiTests.TestCases.UnitTests
                 }
                 else
                 {
-                    var fundo = new fiiCrawlerApi.WebScraper.Crawler().CrawlInformacaoFIIAsync(fii3).Result;
+                    var fundo = new fiiCrawlerInfrastructure.WebScraper.Crawler().CrawlInformacaoFIIAsync(fii3).Result;
                     if (!gerenciador.ExisteNoCacheDeDetalhamento(fii1, "1"))
                         gerenciador.SalvarCacheDetalhamento(fundo);
 
@@ -176,9 +176,9 @@ namespace ApiTests.TestCases.UnitTests
                 }
                 #endregion                
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                throw e;
+                throw;
             }
         }
         #endregion        

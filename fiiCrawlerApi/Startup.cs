@@ -6,6 +6,11 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using fiiCrawlerCore.Interfaces;
+using fiiCrawlerInfrastructure.Cache;
+using fiiCrawlerInfrastructure.DbContexts;
+using fiiCrawlerInfrastructure.Repositories;
+using fiiCrawlerInfrastructure.WebScraper;
 using System.Text;
 
 namespace fiiCrawlerApi
@@ -18,7 +23,7 @@ namespace fiiCrawlerApi
         }
 
         public IConfiguration Configuration { get; }    
-        private fiiCrawlerApi.QuartzScheduler.Scheduler scheduler = new fiiCrawlerApi.QuartzScheduler.Scheduler();
+        private fiiCrawlerInfrastructure.QuartzScheduler.Scheduler scheduler = new fiiCrawlerInfrastructure.QuartzScheduler.Scheduler();
 
         // This method gets called by the runtime. Use this method to add services to the container.
         public void ConfigureServices(IServiceCollection services)
@@ -39,6 +44,12 @@ namespace fiiCrawlerApi
 
             services.AddCors();
             services.AddControllers();
+
+            // Implementações da Infrastructure para os contratos do Core
+            services.AddTransient<IGerenciadorDeCache, GerenciadorDeCache>();
+            services.AddTransient<ICrawler, Crawler>();
+            services.AddTransient<UsuarioContext>();
+            services.AddTransient<IUsuarioRepositorie, UsuarioRepositorie>();
 
             var key = Encoding.ASCII.GetBytes("b92b0da60c4340d89de6637d2d604a46");
             services.AddAuthentication(x =>

@@ -1,35 +1,36 @@
-using fiiCrawlerApi.Models;
+using fiiCrawlerCore.Models;
+using fiiCrawlerCore.Interfaces;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
 
-namespace fiiCrawlerApi.Cache
+namespace fiiCrawlerInfrastructure.Cache
 {
     /// <summary>
     /// Classe responsável por gerenciar o cache
     /// da aplicação.    
     /// </summary>
-    public class GerenciadorDeCache
+    public class GerenciadorDeCache : IGerenciadorDeCache
     {
         #region Variáveis Privadas 
         private string _caminhoListaFii =
-            Path.Combine(Environment.CurrentDirectory.Contains("\\bin\\Debug\\net5.0") ?
-                    Environment.CurrentDirectory.Replace("\\bin\\Debug\\net5.0", "") : Environment.CurrentDirectory
-            , @"Cache\CacheFiles\FIICacheList.json");
+            Path.Combine(Environment.CurrentDirectory.Contains(Path.Combine(Path.DirectorySeparatorChar + "bin", "Debug", "net10.0")) ?
+                    Environment.CurrentDirectory.Replace(Path.Combine(Path.DirectorySeparatorChar + "bin", "Debug", "net10.0"), "") : Environment.CurrentDirectory
+            , Path.Combine("Cache", "CacheFiles", "FIICacheList.json"));
 
-        private DateTime _ultimaModificacaoLista = File.GetLastWriteTime(Path.Combine(Environment.CurrentDirectory.Contains("\\bin\\Debug\\net5.0") ?
-                    Environment.CurrentDirectory.Replace("\\bin\\Debug\\net5.0", "") : Environment.CurrentDirectory
-            , @"Cache\CacheFiles\FIICacheList.json"));
+        private DateTime _ultimaModificacaoLista = File.GetLastWriteTime(Path.Combine(Environment.CurrentDirectory.Contains(Path.Combine(Path.DirectorySeparatorChar + "bin", "Debug", "net10.0")) ?
+                    Environment.CurrentDirectory.Replace(Path.Combine(Path.DirectorySeparatorChar + "bin", "Debug", "net10.0"), "") : Environment.CurrentDirectory
+            , Path.Combine("Cache", "CacheFiles", "FIICacheList.json")));
 
-        private string _caminhoDetalhamentoFii = Path.Combine(Environment.CurrentDirectory.Contains("\\bin\\Debug\\net5.0") ?
-                    Environment.CurrentDirectory.Replace("\\bin\\Debug\\net5.0", "") : Environment.CurrentDirectory
-            , @"Cache\CacheFiles\FIIDetailCache.json");
+        private string _caminhoDetalhamentoFii = Path.Combine(Environment.CurrentDirectory.Contains(Path.Combine(Path.DirectorySeparatorChar + "bin", "Debug", "net10.0")) ?
+                    Environment.CurrentDirectory.Replace(Path.Combine(Path.DirectorySeparatorChar + "bin", "Debug", "net10.0"), "") : Environment.CurrentDirectory
+            , Path.Combine("Cache", "CacheFiles", "FIIDetailCache.json"));
 
-        private DateTime _ultimaModificacaoDetalhamento = File.GetLastWriteTime(Path.Combine(Environment.CurrentDirectory.Contains("\\bin\\Debug\\net5.0") ?
-                    Environment.CurrentDirectory.Replace("\\bin\\Debug\\net5.0", "") : Environment.CurrentDirectory
-            , @"Cache\CacheFiles\FIIDetailCache.json"));
+        private DateTime _ultimaModificacaoDetalhamento = File.GetLastWriteTime(Path.Combine(Environment.CurrentDirectory.Contains(Path.Combine(Path.DirectorySeparatorChar + "bin", "Debug", "net10.0")) ?
+                    Environment.CurrentDirectory.Replace(Path.Combine(Path.DirectorySeparatorChar + "bin", "Debug", "net10.0"), "") : Environment.CurrentDirectory
+            , Path.Combine("Cache", "CacheFiles", "FIIDetailCache.json")));
         #endregion
 
         #region Propriedades
@@ -105,9 +106,9 @@ namespace fiiCrawlerApi.Cache
                 if (ExisteCacheLista())
                     File.WriteAllText(this.caminhoListaFii, string.Empty); //override cache text
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                throw e;
+                throw;
             }
         }
 
@@ -121,9 +122,9 @@ namespace fiiCrawlerApi.Cache
             {
                 File.WriteAllText(this.caminhoDetalhamentoFii, string.Empty); //override cache text
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                throw e;
+                throw;
             }
         }
 
@@ -137,9 +138,9 @@ namespace fiiCrawlerApi.Cache
                 var json = JsonConvert.SerializeObject(list);
                 File.WriteAllText(this.caminhoListaFii, json); //write string to file
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                throw e;
+                throw;
             }
         }
 
@@ -160,9 +161,9 @@ namespace fiiCrawlerApi.Cache
                 var json = JsonConvert.SerializeObject(listaDadosDetalhamento);
                 File.WriteAllText(this.caminhoDetalhamentoFii, json); //write string to file
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                throw e;
+                throw;
             }
         }
 
@@ -177,9 +178,9 @@ namespace fiiCrawlerApi.Cache
                 var lista = JsonConvert.DeserializeObject<List<FII>>(cache);
                 return lista;
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                throw e;
+                throw;
             }
         }
 
@@ -236,9 +237,9 @@ namespace fiiCrawlerApi.Cache
                 else
                     return fiiDesejado;
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                throw e;
+                throw;
             }
         }
 
@@ -251,9 +252,9 @@ namespace fiiCrawlerApi.Cache
                 listaDetalhamento.Find(item => item.userId == userId);                                
                 return listaDetalhamento;
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                throw e;
+                throw;
             }
         }
         #endregion        

@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace fiiCrawlerApi.Models
+namespace fiiCrawlerCore.Models
 {
     public class UserToken
     {

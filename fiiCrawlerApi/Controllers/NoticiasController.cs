@@ -1,5 +1,5 @@
-﻿using fiiCrawlerApi.Models;
-using fiiCrawlerApi.WebScraper;
+﻿using fiiCrawlerCore.Models;
+using fiiCrawlerCore.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
@@ -8,6 +8,17 @@ namespace fiiCrawlerApi.Controllers
 {
     public class NoticiasController : Controller
     {
+        #region Variáveis Privadas
+        private readonly ICrawler crawler;
+        #endregion
+
+        #region Construtor
+        public NoticiasController(ICrawler crawler)
+        {
+            this.crawler = crawler;
+        }
+        #endregion
+
         [HttpGet]
         [Authorize]
         [Route("noticiasDaCarteira")]
@@ -15,7 +26,6 @@ namespace fiiCrawlerApi.Controllers
         {
             try
             {
-                var crawler = new Crawler();
                 var lista = await crawler.CrawlNoticiasFIIAsync(codigos);
 
                 return new ContentResult

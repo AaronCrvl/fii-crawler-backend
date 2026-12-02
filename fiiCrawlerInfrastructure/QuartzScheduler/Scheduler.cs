@@ -1,4 +1,4 @@
-﻿using fiiCrawlerApi.QuartzScheduler.Jobs;
+﻿using fiiCrawlerInfrastructure.QuartzScheduler.Jobs;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Quartz;
@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace fiiCrawlerApi.QuartzScheduler
+namespace fiiCrawlerInfrastructure.QuartzScheduler
 {
     public class Scheduler
     {

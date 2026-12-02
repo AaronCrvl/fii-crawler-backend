@@ -1,11 +1,11 @@
-﻿using fiiCrawlerApi.Models;
+﻿using fiiCrawlerCore.Models;
 using Microsoft.IdentityModel.Tokens;
 using System;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 
-namespace fiiCrawlerApi.Autenticacao.Seguranca
+namespace fiiCrawlerInfrastructure.Autenticacao.Seguranca
 {
     public static class Token
     {

@@ -11,13 +11,13 @@ namespace ApiTests.TestCases.IntegrationTests
         {
             try
             {
-                var lista = new fiiCrawlerApi.WebScraper.Crawler().CrawlListaResumoFiiAsync().Result;
+                var lista = new fiiCrawlerInfrastructure.WebScraper.Crawler().CrawlListaResumoFiiAsync().Result;
                 foreach (var fundo in lista)
                     Console.WriteLine($"Item da Lista de Fii: {fundo.nome}");
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                throw e;
+                throw;
             }
         }
 
@@ -26,7 +26,7 @@ namespace ApiTests.TestCases.IntegrationTests
         {
             try
             {
-                var fundoDeInvestimento = new fiiCrawlerApi.WebScraper.Crawler().CrawlInformacaoFIIAsync("tepp11").Result;
+                var fundoDeInvestimento = new fiiCrawlerInfrastructure.WebScraper.Crawler().CrawlInformacaoFIIAsync("tepp11").Result;
                 Console.WriteLine(
                     "Fii Retornado! \t\n"
                     + $"Código: {fundoDeInvestimento.codigoFii}\t\n"
@@ -35,9 +35,9 @@ namespace ApiTests.TestCases.IntegrationTests
                     + $"Varicação: {fundoDeInvestimento.variacao}\t\n"
                 );
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                throw e;
+                throw;
             }
         }
 
@@ -46,7 +46,7 @@ namespace ApiTests.TestCases.IntegrationTests
         {
             try
             {
-                var fundoDeInvestimento = new fiiCrawlerApi.WebScraper.Crawler().CrawlInformacaoFIIAsync("bcff11").Result;
+                var fundoDeInvestimento = new fiiCrawlerInfrastructure.WebScraper.Crawler().CrawlInformacaoFIIAsync("bcff11").Result;
                 Console.WriteLine(
                     "Dividendos do Fii Retornado! \t\n"
                     + $"Código: {fundoDeInvestimento.codigoFii}\t\n"
@@ -63,9 +63,9 @@ namespace ApiTests.TestCases.IntegrationTests
                         + $"Rendimento: {dividendo.rendimento}\t\n"
                     );
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                throw e;
+                throw;
             }
         }
 
@@ -74,7 +74,7 @@ namespace ApiTests.TestCases.IntegrationTests
         {
             try
             {               
-                var fundoDeInvestimento2 = new fiiCrawlerApi.WebScraper.Crawler().CrawlInformacaoFIIAsync("bcff11").Result;
+                var fundoDeInvestimento2 = new fiiCrawlerInfrastructure.WebScraper.Crawler().CrawlInformacaoFIIAsync("bcff11").Result;
                 Console.WriteLine(
                     $"Dividendos do Administrador do {fundoDeInvestimento2.codigoFii.ToUpper()}! \t\n"
                     + $"CNPJ: {fundoDeInvestimento2.administrador.cnpj}\t\n"
@@ -92,7 +92,7 @@ namespace ApiTests.TestCases.IntegrationTests
                 Console.WriteLine();
                 Console.WriteLine();
 
-                var fundoDeInvestimento3 = new fiiCrawlerApi.WebScraper.Crawler().CrawlInformacaoFIIAsync("tepp11").Result;
+                var fundoDeInvestimento3 = new fiiCrawlerInfrastructure.WebScraper.Crawler().CrawlInformacaoFIIAsync("tepp11").Result;
                 Console.WriteLine(
                     $"Dividendos do Administrador do {fundoDeInvestimento3.codigoFii.ToUpper()}! \t\n"
                     + $"CNPJ: {fundoDeInvestimento3.administrador.cnpj}\t\n"
@@ -106,9 +106,9 @@ namespace ApiTests.TestCases.IntegrationTests
                     + $"Site: {fundoDeInvestimento3.administrador.site}\t\n"
                 );
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                throw e;
+                throw;
             }
         }
         #endregion
