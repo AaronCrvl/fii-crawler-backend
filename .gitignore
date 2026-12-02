@@ -1,2 +1,6 @@
 .debug
 .testlog
+.vs/
+bin/
+obj/
+*.user
