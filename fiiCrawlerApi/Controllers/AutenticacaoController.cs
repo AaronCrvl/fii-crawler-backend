@@ -1,10 +1,10 @@
 ﻿using fiiCrawlerInfrastructure.Autenticacao.Seguranca;
+using fiiCrawlerCore.Interfaces;
 using fiiCrawlerCore.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Net;
 using System.Threading.Tasks;
 
@@ -13,33 +13,56 @@ namespace fiiCrawlerApi.Controllers
     [Route("v1/autenticacao")]
     public class AutenticacaoController : Controller
     {
+        #region Variáveis Privadas
+        private readonly IUsuarioRepositorie repo;
+        private readonly Token token;
+        private readonly ILogger<AutenticacaoController> logger;
+        #endregion
+
+        #region Construtor
+        public AutenticacaoController(IUsuarioRepositorie repo, Token token, ILogger<AutenticacaoController> logger)
+        {
+            this.repo = repo;
+            this.token = token;
+            this.logger = logger;
+        }
+        #endregion
+
         /// <summary>
-        /// Valida o usuário dentro dos logins do sistema
-        /// e retorna a chave baseada na autenticação JWT para o usuário
+        /// Confere o username e a senha com os usuários cadastrados
+        /// e retorna o token JWT do usuário
         /// </summary>
         [HttpPost]
-        [Route("autenticar")]           
-        public ActionResult Autenticar([FromBody] Usuario model)
+        [Route("autenticar")]
+        public async Task<ActionResult> Autenticar([FromBody] Usuario model)
         {
             try
             {
-                var usuario = new Usuario { id = model.id, username = model.username, senha = model.senha, categoria = model.categoria };
-                return new ContentResult
-                {
-                    StatusCode = (int)HttpStatusCode.OK,
-                    Content = Token.GenerateToken(usuario),
-                    ContentType = "application/json",
-                };
+                var usuario = await repo.AutenticarAsync(model?.username, model?.senha);
+
+                // A mesma mensagem para usuário inexistente e senha errada,
+                // para não revelar quais usernames estão cadastrados.
+                if (usuario == null)
+                    return Resposta(HttpStatusCode.Unauthorized, "Usuário ou senha inválidos.");
+
+                // Os dados do token vêm do banco, nunca do corpo da requisição.
+                return Resposta(HttpStatusCode.OK, token.GenerateToken(usuario));
             }
             catch (Exception ex)
             {
-                return new ContentResult
-                {
-                    StatusCode = (int)HttpStatusCode.Unauthorized,
-                    Content = JsonConvert.SerializeObject(ex.Message),
-                    ContentType = "application/json",
-                };
+                logger.LogError(ex, "Erro ao autenticar o usuário");
+                return Resposta(HttpStatusCode.InternalServerError, "Não foi possível realizar o login. Tente novamente mais tarde.");
             }
+        }
+
+        private static ContentResult Resposta(HttpStatusCode status, object conteudo)
+        {
+            return new ContentResult
+            {
+                StatusCode = (int)status,
+                Content = JsonConvert.SerializeObject(conteudo),
+                ContentType = "application/json",
+            };
         }
     }
 }

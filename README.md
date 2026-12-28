@@ -34,6 +34,44 @@ Clone o repositório e inicie a aplicação através do [Visual Studio](https://
 gh repo clone AaronCrvl/fii-crawler-backend
 ``` 
 
+### 🔑 Chave de assinatura do login
+A api assina os tokens de login com uma chave que fica fora do código. **Sem ela a api não inicia.** Gere uma chave nova e só sua, e nunca faça commit dela:
+
+```
+openssl rand -base64 48
+```
+
+No PowerShell:
+
+```
+[Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(48))
+```
+
+Para rodar pelo Visual Studio ou com `dotnet run`, guarde a chave e a conexão do banco no user-secrets, que fica na sua pasta de usuário e não no repositório:
+
+```
+cd fiiCrawlerApi
+dotnet user-secrets set "Jwt:Key" "SUA_CHAVE"
+dotnet user-secrets set "ConnectionStrings:fiiCrawler" "SUA_CONEXAO"
+```
+
+Para rodar com o Docker, crie um arquivo `.env` (já ignorado pelo git) na raiz do projeto:
+
+```
+FIICRAWLER_JWT_KEY=SUA_CHAVE
+FIICRAWLER_CONNECTION_STRING=SUA_CONEXAO
+```
+
+Em um servidor, defina as variáveis de ambiente `Jwt__Key` e `ConnectionStrings__fiiCrawler`. Trocar a chave invalida todos os tokens já emitidos.
+
+### 👤 Criando um usuário
+O login confere a senha com os usuários da tabela `Usuario`. Rode os scripts da pasta `fiiCrawlerScripts` no SQL Server e crie o usuário pela api, que grava só o hash da senha:
+
+```
+curl -X POST http://localhost:5000/v1/usuario/criarUsuario -H "Content-Type: application/json" -d '{"username":"aaron","senha":"uma-senha-sua","categoria":"1"}'
+```
+
+### 🐳 Docker
 Ou suba a api com o Docker, o Swagger fica disponível em http://localhost:5000/swagger.
 
 ```

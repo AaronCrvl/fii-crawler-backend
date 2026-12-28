@@ -1,4 +1,5 @@
 ﻿using fiiCrawlerCore.Models;
+using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using System;
 using System.IdentityModel.Tokens.Jwt;
@@ -7,25 +8,48 @@ using System.Text;
 
 namespace fiiCrawlerInfrastructure.Autenticacao.Seguranca
 {
-    public static class Token
+    public class Token
     {
-        public static string GenerateToken(Usuario usuario)
+        private const int TamanhoMinimoDaChave = 32; // 256 bits, o mínimo para o HMAC-SHA256
+        private readonly SymmetricSecurityKey chave;
+
+        public Token(IConfiguration configuracao)
+        {
+            this.chave = LerChave(configuracao);
+        }
+
+        /// <summary>
+        /// Lê a chave de assinatura da configuração (Jwt:Key).
+        /// A chave não tem valor padrão: sem ela a api não inicia.
+        /// </summary>
+        public static SymmetricSecurityKey LerChave(IConfiguration configuracao)
+        {
+            var bytes = Encoding.UTF8.GetBytes(configuracao["Jwt:Key"] ?? "");
+            if (bytes.Length < TamanhoMinimoDaChave)
+                throw new InvalidOperationException(
+                    $"Configure a chave 'Jwt:Key' (variável de ambiente Jwt__Key) com pelo menos {TamanhoMinimoDaChave} caracteres. Veja o README.");
+
+            return new SymmetricSecurityKey(bytes);
+        }
+
+        public UserToken GenerateToken(Usuario usuario)
         {
             var tokenHandler = new JwtSecurityTokenHandler();
-            var key = Encoding.ASCII.GetBytes("b92b0da60c4340d89de6637d2d604a46"); // código md5 gerado aleatoriamente
+            var expiracao = DateTime.UtcNow.AddHours(2);
             var tokenDescriptor = new SecurityTokenDescriptor
             {
                 Subject = new ClaimsIdentity(new Claim[]
                 {
-                    new Claim(ClaimTypes.Name, usuario.username.ToString()),
-                    new Claim(ClaimTypes.Role, usuario.categoria.ToString())                    
+                    new Claim(ClaimTypes.NameIdentifier, usuario.id.ToString()),
+                    new Claim(ClaimTypes.Name, usuario.username),
+                    new Claim(ClaimTypes.Role, usuario.categoria ?? "")
                 }),
-                Expires = DateTime.UtcNow.AddHours(2),
-                SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256Signature)
+                Expires = expiracao,
+                SigningCredentials = new SigningCredentials(chave, SecurityAlgorithms.HmacSha256Signature)
             };
 
             var token = tokenHandler.CreateToken(tokenDescriptor);
-            return tokenHandler.WriteToken(token);
+            return new UserToken { Token = tokenHandler.WriteToken(token), Expiration = expiracao };
         }
     }
 }
