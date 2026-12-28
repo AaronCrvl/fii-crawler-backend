@@ -10,6 +10,10 @@ namespace fiiCrawlerCore.Interfaces
     public interface IUsuarioRepositorie
     {
         Task<Usuario> BuscarUsuarioAsync(int? id, string username);
+        /// <summary>
+        /// Retorna o usuário quando a senha confere, ou null quando não confere.
+        /// </summary>
+        Task<Usuario> AutenticarAsync(string username, string senha);
         Task<Usuario> CriarUsuario(Usuario usuarioASerCriado);
         Task<Usuario> EditarUsuario(Usuario usuarioASerEditado);
         Task<bool> ExcluirUsuario(Usuario usuarioASerCriado);

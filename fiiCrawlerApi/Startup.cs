@@ -7,11 +7,11 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using fiiCrawlerCore.Interfaces;
+using fiiCrawlerInfrastructure.Autenticacao.Seguranca;
 using fiiCrawlerInfrastructure.Cache;
 using fiiCrawlerInfrastructure.DbContexts;
 using fiiCrawlerInfrastructure.Repositories;
 using fiiCrawlerInfrastructure.WebScraper;
-using System.Text;
 
 namespace fiiCrawlerApi
 {
@@ -51,7 +51,10 @@ namespace fiiCrawlerApi
             services.AddTransient<UsuarioContext>();
             services.AddTransient<IUsuarioRepositorie, UsuarioRepositorie>();
 
-            var key = Encoding.ASCII.GetBytes("b92b0da60c4340d89de6637d2d604a46");
+            // A api não inicia sem a chave de assinatura configurada
+            var chave = Token.LerChave(Configuration);
+            services.AddSingleton<Token>();
+
             services.AddAuthentication(x =>
             {
                 x.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -64,7 +67,7 @@ namespace fiiCrawlerApi
                 x.TokenValidationParameters = new TokenValidationParameters
                 {
                     ValidateIssuerSigningKey = true,
-                    IssuerSigningKey = new SymmetricSecurityKey(key),
+                    IssuerSigningKey = chave,
                     ValidateIssuer = false,
                     ValidateAudience = false
                 };
